@@ -1,0 +1,36 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+        node:
+          - 20
+          - 22
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          node --check plugins/context-bridge/scripts/context-hook.mjs
+          node --check plugins/context-bridge/scripts/init-project.mjs
+
+      - name: Run deterministic hook tests
+        run: node tests/self-test.mjs

@@ -1,0 +1,36 @@
+{
+  "name": "context-bridge",
+  "version": "0.1.0",
+  "description": "Automatically snapshots and restores coding context across Codex conversations.",
+  "author": {
+    "name": "badyslee-commits",
+    "url": "https://github.com/badyslee-commits"
+  },
+  "homepage": "https://github.com/badyslee-commits/context-bridge",
+  "repository": "https://github.com/badyslee-commits/context-bridge",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "context",
+    "memory",
+    "hooks",
+    "handoff"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "对话上下文接力",
+    "shortDescription": "自动保存当前开发状态，并在新对话中恢复",
+    "longDescription": "通过 Codex 生命周期 Hooks 记录用户目标、代码变更、验证结果和上下文占用，在回合结束及压缩前自动生成恢复快照，并在新对话启动时自动注入。",
+    "developerName": "badyslee-commits",
+    "category": "Productivity",
+    "capabilities": [
+      "Hooks",
+      "Automatic context restore"
+    ],
+    "defaultPrompt": [
+      "为当前项目启用自动对话接力",
+      "检查当前上下文快照",
+      "立即生成一次上下文快照"
+    ]
+  }
+}

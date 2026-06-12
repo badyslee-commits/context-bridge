@@ -1,0 +1,70 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$PLUGIN_ROOT/scripts/context-hook.mjs\" SessionStart",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\scripts\\context-hook.mjs\" SessionStart",
+            "timeout": 10,
+            "statusMessage": "正在恢复项目上下文"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$PLUGIN_ROOT/scripts/context-hook.mjs\" UserPromptSubmit",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\scripts\\context-hook.mjs\" UserPromptSubmit",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|apply_patch|Bash|shell_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$PLUGIN_ROOT/scripts/context-hook.mjs\" PostToolUse",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\scripts\\context-hook.mjs\" PostToolUse",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$PLUGIN_ROOT/scripts/context-hook.mjs\" PreCompact",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\scripts\\context-hook.mjs\" PreCompact",
+            "timeout": 15,
+            "statusMessage": "正在保存压缩前快照"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$PLUGIN_ROOT/scripts/context-hook.mjs\" Stop",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\scripts\\context-hook.mjs\" Stop",
+            "timeout": 20,
+            "statusMessage": "正在检查上下文接力状态"
+          }
+        ]
+      }
+    ]
+  }
+}
